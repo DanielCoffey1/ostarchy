@@ -17,8 +17,8 @@ ansi_art='                 ▄▄▄
 clear
 echo -e "\n$ansi_art\n"
 
-# Use custom branch if instructed, otherwise default to master
-OMARCHY_REF="${OMARCHY_REF:-master}"
+# Use custom branch if instructed, otherwise default to main
+OMARCHY_REF="${OMARCHY_REF:-main}"
 
 # Ostarchy uses official Arch mirrors; OMARCHY_MIRROR still sets the channel
 # label so downstream install steps keep working.
