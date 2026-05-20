@@ -1,18 +1,12 @@
 #!/bin/bash
 
-# omarchy:summary=Pull the latest Omarchy git changes
+# omarchy:summary=Pull the latest Omarchy git changes (disabled in Ostarchy)
 
 set -e
 
-echo -e "\e[32mUpdate Omarchy\e[0m"
-
-omarchy-update-time
-
-# Suppress Hyprland config errors while git updates default config files mid-pull
-hyprctl keyword debug:suppress_errors true &>/dev/null || true
-hyprctl eval 'hl.config({ debug = { suppress_errors = true } })' &>/dev/null || true
-
-git -C $OMARCHY_PATH pull --autostash
-git -C $OMARCHY_PATH --no-pager diff --check || git -C $OMARCHY_PATH reset --merge
-
-hyprctl reload &>/dev/null || true
+# Ostarchy is a frozen-in-time fork. Upstream git pulls are intentionally
+# disabled here so the omarchy author cannot push system changes into your
+# install. To intentionally pull updates, run `git -C $OMARCHY_PATH pull`
+# yourself against whichever remote you trust.
+echo -e "\e[33mSkipping git pull: Ostarchy disables upstream-pulling updates.\e[0m"
+echo -e "\e[33mPackages will still be updated via pacman.\e[0m"
